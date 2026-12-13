@@ -1,0 +1,24 @@
+# Lingkungan Python dan cache
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Rahasia dan konfigurasi lokal
+.env
+.streamlit/secrets.toml
+
+# Database dan cadangan lokal: dibuat ulang dengan skrip data simulasi
+*.db
+*.db-journal
+
+# Berkas sementara editor dan sistem
+*.tmp
+~$*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Folder produksi contoh jawaban (bukan bagian repositori kelompok)
+_produksi/
