@@ -2,8 +2,8 @@
 
 > **Contoh jawaban UAS.** README ini menunjukkan contoh isi README repositori untuk studi kasus acuan Persediaan ATK. Bagian bertanda *(isi)* dilengkapi kelompok dengan data sebenarnya. Kelompok menulis README untuk aplikasinya sendiri; jangan menyalin isi kasus ATK.
 
-**URL aplikasi live:** *(isi: tautan aplikasi kelompok yang bisa diklik, misalnya alamat Streamlit Community Cloud)*  
-**Repositori:** *(isi: tautan repositori GitHub publik)*
+**URL aplikasi live:** https://uasp26.streamlit.app/  
+**Repositori:** https://github.com/iggbudi/uasp
 
 Aplikasi web untuk mencatat persediaan alat tulis kantor (ATK) di gudang sebuah instansi. Barang masuk dari pemasok dan keluar ke unit kerja dicatat sebagai nota, sehingga stok selalu sesuai riwayat. Masalah bisnis yang diselesaikan:
 

@@ -7,10 +7,10 @@
 | Hal | Keterangan |
 | --- | --- |
 | Tanggal uji | 13 Desember 2026 |
-| Lingkungan | Windows 11, Python 3.12.6, Streamlit 1.58.0, Google Chrome dengan layar 1366 × 900 px, aplikasi dijalankan lokal |
+| Lingkungan | Windows 11, Python 3.12.6, Streamlit 1.58.0, Google Chrome dengan layar 1366 × 900 px, aplikasi dijalankan lokal; B23 diuji pada aplikasi live di Streamlit Community Cloud (https://uasp26.streamlit.app/) |
 | Data awal | Data contoh (NK-001 sampai NK-003, NK-003 batal), data simulasi 200 nota 13 September 2026 – 13 Desember 2026 (8 nota batal), dan skenario KPI Owner |
 | Akun demo | kepala_demo (Kepala), petugas_demo (Petugas), owner_demo (Owner); sandi simulasi LatihanATK2026 |
-| Hasil black-box | 22 skenario dijalankan, 22 lulus; 1 skenario (URL live) tidak dijalankan |
+| Hasil black-box | 23 skenario dijalankan, 23 lulus |
 | Hasil pytest | 43 passed in 20.35s (dijalankan di folder instalasi bersih) |
 | Temuan | 2 temuan: 2 diperbaiki, 0 masih terbuka (Bagian 4) |
 
@@ -42,7 +42,7 @@ Setiap skenario dijalankan berurutan pada satu database simulasi. Setiap login m
 | B20 | Memulai dari database kosong | - | Lulus | Gambar B20 |
 | B21 | Instalasi bersih di folder baru | - | Lulus | Bagian 5 |
 | B22 | Data simulasi otomatis saat database belum ada | Owner | Lulus | Gambar B22 |
-| B23 | Pengecekan URL live | Semua | Tidak dijalankan | - |
+| B23 | Pengecekan URL live | Semua | Lulus | Gambar B23 |
 
 Cakupan wajib: login benar dan salah (B01, B02), ganti sandi (B03, B04), akses tiap peran (B05, B06, B07), penolakan di sisi server (B08, B09), pencatatan dan pembatalan dengan alasan (B10 sampai B13), kesesuaian KPI dan CSV (B14), filter periode dan pembanding (B15, B16, B17), instalasi bersih (B21), data simulasi otomatis (B22), dan URL live (B23).
 
@@ -247,7 +247,7 @@ Tombol untuk tindakan ini tidak tampil bagi peran tersebut, jadi pengujiannya me
 | Langkah | Isi alasan, centang konfirmasi, klik Batalkan Nota, lalu lihat rincian nota |
 | Input | Unit penerima salah tulis |
 | Hasil yang diharapkan | Nota berstatus dibatalkan tanpa dihapus; stok kembali 8 rim; riwayat menampilkan pembatal, waktu, dan alasan; rincian menulis status baru dan label pilihan nota tidak menyebut status lama |
-| Hasil aktual | Pesan: "Nota NK-UJI-01 berhasil dibatalkan."; status dibatalkan; alasan "Unit penerima salah tulis"; pembatal Kepala Gudang; waktu 2026-12-13 19:56:34; stok Kertas A4 8 rim; label pilihan "NK-UJI-01 · keluar · 2026-12-13"; rincian: "Status: dibatalkan" |
+| Hasil aktual | Pesan: "Nota NK-UJI-01 berhasil dibatalkan."; status dibatalkan; alasan "Unit penerima salah tulis"; pembatal Kepala Gudang; waktu 2026-12-13 21:30:33; stok Kertas A4 8 rim; label pilihan "NK-UJI-01 · keluar · 2026-12-13"; rincian: "Status: dibatalkan" |
 | Status | **Lulus** |
 
 ![Gambar B13](screenshot/uji/B13-batal-dengan-alasan.png)
@@ -343,7 +343,7 @@ Tombol untuk tindakan ini tidak tampil bagi peran tersebut, jadi pengujiannya me
 | Langkah | Hentikan Streamlit, jalankan lagi, masuk, cari NK-UJI-01 di Riwayat |
 | Input | NK-UJI-01 |
 | Hasil yang diharapkan | Nota masih ada dengan status dibatalkan dan jejak pembatalannya |
-| Hasil aktual | Rincian menampilkan: Dibuat oleh: Petugas Gudang; Dibatalkan oleh: Kepala Gudang; Waktu batal: 2026-12-13 19:56:34; Nota dibatalkan: Unit penerima salah tulis |
+| Hasil aktual | Rincian menampilkan: Dibuat oleh: Petugas Gudang; Dibatalkan oleh: Kepala Gudang; Waktu batal: 2026-12-13 21:30:33; Nota dibatalkan: Unit penerima salah tulis |
 | Status | **Lulus** |
 
 ![Gambar B19](screenshot/uji/B19-persistensi.png)
@@ -402,13 +402,16 @@ Tombol untuk tindakan ini tidak tampil bagi peran tersebut, jadi pengujiannya me
 | Peran | Semua |
 | Kondisi awal | Aplikasi sudah di-deploy dan database belum ada di server |
 | Langkah | Buka URL live di jendela penyamaran, masuk dengan tiap akun demo, buka dasbor dan unduh CSV |
-| Input | URL live kelompok |
+| Input | https://uasp26.streamlit.app/; akun owner_demo, petugas_demo, kepala_demo |
 | Hasil yang diharapkan | Halaman terbuka tanpa traceback; data simulasi multi-periode langsung tersedia |
-| Hasil aktual | Tidak dijalankan: aplikasi acuan ATK tidak di-deploy. Pengisian data otomatisnya diuji lokal pada B22 |
-| Status | **Tidak dijalankan** |
-| Bukti | - |
+| Hasil aktual | Diuji 13 Desember 2026 di Streamlit Community Cloud. Halaman login langsung tampil tanpa traceback dan tanpa form akun Kepala pertama. Owner: Dasbor Owner menampilkan Rp19.767.000 (naik 6,3% dari Oktober), 2, 2, Rp57.348.000, sama dengan B06; pilihan bulan berisi September sampai Desember 2026; CSV November berisi 53 nota dengan jumlah nilai Rp19.767.000. Petugas: menu tanpa Kelola Akun, riwayat berisi nota sampai 13/12/2026. Kepala: Kelola Akun menampilkan tiga akun demo yang aktif |
+| Status | **Lulus** |
 
-Kelompok mengisi baris ini dengan URL live miliknya dan tangkapan layar dari jendela penyamaran. Pengecekan minimal: halaman login terbuka tanpa traceback, ketiga akun demo bisa masuk, dasbor Owner menampilkan data beberapa bulan, dan tombol unduh CSV berfungsi.
+![Gambar B23](screenshot/uji/B23-url-live.png)
+
+*Gambar B23. Pengecekan URL live.*
+
+Pengujian ini dilakukan pada URL live di jendela browser terpisah, satu akun setiap kali masuk. Hanya halaman yang dibuka; tidak ada nota atau akun baru yang dibuat, sehingga data live tetap sama dengan data simulasi awal. Bagian atas Gambar B23 adalah Dasbor Owner, kiri bawah Riwayat dan Rekap milik Petugas, kanan bawah Kelola Akun milik Kepala. Data di Streamlit Community Cloud dibuat ulang setiap kali server dinyalakan ulang.
 
 ## 4 Temuan dan uji ulang
 
